@@ -8,8 +8,6 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 function CartPage(){
     const items = useSelector((state:RootState)=> state.cart.items);
-    const testData="";
-    console.log("CartPage rendered",testData);
     const dispatch = useDispatch();
     const grandTotal = items.reduce((total,item)=> total + item.price * item.quantity,0);
     useDocumentTitle("Cart");
