@@ -10,6 +10,7 @@ function CartPage(){
     const items = useSelector((state:RootState)=> state.cart.items);
     const testData="";
     console.log("CartPage rendered",testData);
+    console.log("Hello");
     const dispatch = useDispatch();
     const grandTotal = items.reduce((total,item)=> total + item.price * item.quantity,0);
     useDocumentTitle("Cart");
