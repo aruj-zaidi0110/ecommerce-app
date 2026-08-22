@@ -16,7 +16,6 @@ import { useProductFilters } from "../hooks/useProductFilters";
 function ProductsPage(){
    const dispatch = useDispatch<AppDispatch>();
    const {products,loading,error,totalCount,pageSize} = useSelector((state:RootState)=> state.products);
-   const role = useSelector((state:RootState)=> state.auth.role);
    const {
         searchTerm,
         sortBy,
@@ -113,7 +112,6 @@ onNext={()=>setCurrentPage(currentPage + 1)}
             <ProductCard
             key={product.id}
             product={product}
-            role={role}
             onDelete={handleDelete}
             onAddToCart={handleAddToCart}
             />

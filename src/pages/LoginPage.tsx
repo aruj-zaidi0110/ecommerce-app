@@ -27,10 +27,12 @@ const handleSubmit = async(e: React.FormEvent<HTMLFormElement>)=>{
         dispatch(
   loginSuccess({
     token: result.token,
+     refreshToken: result.refreshToken,
     userName: result.name,
     role: result.role,
   })
 );
+
 navigate("/products");
 
     }catch(error){

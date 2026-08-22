@@ -1,8 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { AuthState } from "../../types/authState";
+import { tokenService } from "../../services/tokenService";
 
 const initialState: AuthState = {
-  token: localStorage.getItem("token"),
+  token: tokenService.getAccessToken(),
   userName: localStorage.getItem("userName"),
   role: localStorage.getItem("role"),
   isAuthenticated:
@@ -19,7 +20,8 @@ const authSlice = createSlice({
         state.isAuthenticated = true;
         state.role = action.payload.role;
        
-        localStorage.setItem("token",action.payload.token);
+        tokenService.setAccessToken(action.payload.token);
+        tokenService.setRefreshToken(action.payload.refreshToken);
         localStorage.setItem("userName",action.payload.userName);
          localStorage.setItem("role", action.payload.role);
 
@@ -30,9 +32,7 @@ const authSlice = createSlice({
   state.userName = null;
   state.isAuthenticated = false;
   state.role = null;
-  localStorage.removeItem("token");
-  localStorage.removeItem("userName");
-   localStorage.removeItem("role");
+ tokenService.clear();
 }
     }
 });
